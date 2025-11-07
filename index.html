@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Containerized Static Web Deployment</title>
+    <style>
+      :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+      body { margin: 0; background: #0f172a; color: #e2e8f0; }
+      header { padding: 48px 24px; text-align: center; background: linear-gradient(120deg,#1e293b,#0ea5e9); }
+      h1 { margin: 0 0 8px; font-size: 40px; }
+      h2 { margin-top: 40px; }
+      .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+      code, pre { background: #0b1220; padding: 2px 6px; border-radius: 6px; }
+      pre { overflow-x: auto; padding: 16px; }
+      .card { background: #0b1220; padding: 20px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+      .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); }
+      footer { text-align:center; padding: 24px; opacity: .7; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Containerized Static Web Deployment</h1>
+      <p>Serve a static website with NGINX in a Podman/Buildah container on RHEL.</p>
+    </header>
+    <main class="container">
+      <div class="grid">
+        <div class="card">
+          <h3>Why containers?</h3>
+          <ul>
+            <li>Isolation &amp; security (rootless Podman)</li>
+            <li>Portability &amp; reproducibility</li>
+            <li>Infrastructure as Code via <code>Containerfile</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Quick start</h3>
+          <pre><code>podman build -t static-site:latest .
+podman run --rm -p 8080:80 static-site:latest</code></pre>
+          <p>Open <code>http://localhost:8080</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Project contents</h3>
+          <ul>
+            <li><code>Containerfile</code></li>
+            <li><code>index.html</code></li>
+            <li><code>.containerignore</code></li>
+            <li><code>.github/workflows/build.yml</code></li>
+          </ul>
+        </div>
+      </div>
+      <h2>How it works</h2>
+      <ol>
+        <li>Start from Red Hat UBI 9 minimal.</li>
+        <li>Install NGINX with <code>microdnf</code> and clean cache.</li>
+        <li>Remove default content and copy our static files to <code>/var/www/html</code>.</li>
+        <li>Run NGINX in the foreground and map port 8080 on the host to port 80 in the container.</li>
+      </ol>
+    </main>
+    <footer>Built for learning. Replace this page with your own content.</footer>
+  </body>
+</html>
